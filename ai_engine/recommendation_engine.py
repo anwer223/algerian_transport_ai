@@ -70,11 +70,9 @@ class TransportRecommender:
         """Estimate distance between areas using distance_matrix"""
         distance_matrix = self.get_distance_matrix()
         
-        # Try direct lookup
         if start_area in distance_matrix and end_area in distance_matrix[start_area]:
             return distance_matrix[start_area][end_area].get("distance_km", 5.0)
         
-        # Try reverse lookup
         if end_area in distance_matrix and start_area in distance_matrix[end_area]:
             return distance_matrix[end_area][start_area].get("distance_km", 5.0)
         
@@ -270,7 +268,6 @@ class TransportRecommender:
             traffic_multiplier = self._get_traffic_multiplier(start, hour)
             total_duration = base_duration * traffic_multiplier
             
-            # Get pricing from data
             pricing = bike_info.get("pricing", {})
             hourly_rate = pricing.get("hourly_rate", 50)
             estimated_cost = (distance / 15) * hourly_rate  # Assume 15 km/h average
@@ -528,7 +525,6 @@ class TransportRecommender:
         """
         Get top N transport recommendations with AI scores
         """
-        # Get all possible options
         all_options = self.get_all_options(start, end, departure_time)
         
         if not all_options:
@@ -552,7 +548,6 @@ class TransportRecommender:
             }
             all_options.append(fallback_option)
         
-        # Score each option
         for option in all_options:
             option['ai_score'] = self.score_option(option)
             option['explanation'] = self._generate_explanation(option)
@@ -560,7 +555,6 @@ class TransportRecommender:
         # Sort by AI score (descending)
         all_options.sort(key=lambda x: x['ai_score'], reverse=True)
         
-        # Get top recommendations
         return all_options[:top_n]
     
     def _generate_explanation(self, option: Dict[str, Any]) -> str:
