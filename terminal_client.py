@@ -109,7 +109,6 @@ def main():
     """Main function"""
     print_header()
     
-    # Initialize the recommender
     print_colored("\n📂  Loading Algiers transport data...", "1;36")
     try:
         recommender = TransportRecommender("data/algiers_transport.json")
@@ -120,7 +119,6 @@ def main():
         print("Current directory:", os.getcwd())
         return
     
-    # Get city info
     city_info = recommender.get_city_info()
     print(f"\n🏙️  City: {city_info.get('city', 'Algiers')}")
     print(f"👥  Population: {city_info.get('population', 4000000):,}")
@@ -138,19 +136,16 @@ def main():
             print_colored("  Type 'areas' to see available areas, 'exit' to quit", "1;33")
             print("-"*70)
             
-            # Get valid start location
             start = get_valid_area_input("\n  Start location: ", recommender)
             if start is None:
                 print_colored("\n👋  Goodbye! Safe travels!", "1;33")
                 break
             
-            # Get valid end location
             end = get_valid_area_input("  End location: ", recommender)
             if end is None:
                 print_colored("\n👋  Goodbye! Safe travels!", "1;33")
                 break
             
-            # Get recommendations
             print_colored(f"\n🔍  Finding routes from {start} to {end}...", "1;36")
             
             recommendations = recommender.get_recommendations(start, end)
@@ -164,7 +159,6 @@ def main():
                 print_option(recommendations[0], 0)
                 continue
             
-            # Show results
             print("\n" + "⭐"*70)
             print_colored("  🎯  RECOMMENDED ROUTES", "1;32;47")
             print("⭐"*70)
@@ -185,7 +179,6 @@ def main():
                 print(f"\n  🥇  Best option: {best['name']} ({best['score']:.1f}/100)")
                 print(f"  🥈  Second best: {second['name']} ({second['score']:.1f}/100)")
                 
-                # Show comparison
                 advantages = []
                 if second['cost'] < best['cost']:
                     savings = best['cost'] - second['cost']
@@ -204,7 +197,6 @@ def main():
                     for adv in advantages:
                         print(f"      {adv}")
             
-            # Show transport statistics
             print("\n" + "="*70)
             print_colored("  📊  ALGIERS TRANSPORT STATISTICS", "1;36")
             print("="*70)
@@ -230,7 +222,6 @@ def main():
                 print(f"       • {bike.get('total_stations', 25)} stations")
                 print(f"       • {bike.get('total_bikes', 500)} bikes available")
             
-            # Ask to continue
             print("\n" + "-"*70)
             choice = input("  🔄  Find another route? (Y/n): ").strip().lower()
             if choice in ['n', 'no']:
