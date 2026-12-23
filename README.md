@@ -1,38 +1,20 @@
-# 🚇 Algiers Transport AI
+# Algiers transport recommendation
 
-An AI-powered multimodal transport recommendation system for Algiers, Algeria. Suggests optimal routes using bicycles, metro, bus, Yassir, and private cars with real-time scoring.
+Hackathon project exploring multimodal route recommendations in Algiers. The Python application compares transport options using weighted criteria such as travel time, cost, comfort and environmental impact. It includes a FastAPI backend and a terminal client.
 
-## 🌟 Features
+## Local setup
 
-- **AI-Powered Recommendations**: Weighted scoring based on time, cost, comfort, and environment
-- **Multi-Modal Integration**: Bicycle, Metro, Bus, Yassir, Car
-- **Real-Time Factors**: Traffic, weather, time of day considerations
-- **Bicycle System**: Station recommendations with points-based payment
-- **Arabic/English Support**: Localized for Algiers users
-- **RESTful API**: Easy integration with web/mobile apps
-
-## 🚀 Quick Start
-
-### Prerequisites
-- Python 3.9+
-- Git
-
-### Local Development
-
-```bash
-# 1. Clone repository
-git clone https://github.com/yourusername/algiers-transport-ai.git
-cd algiers-transport-ai
-
-# 2. Create virtual environment
-python -m venv venv
-source venv/bin/activate  # On Windows: venv\Scripts\activate
-
-# 3. Install dependencies
+```sh
+git clone https://github.com/anwer223/algerian_transport_ai_hackathon.git
+cd algerian_transport_ai_hackathon
+python -m venv .venv
+source .venv/bin/activate
 pip install -r requirements.txt
+uvicorn api.main:app --reload
+```
 
-# 4. Run API server
-uvicorn api.main:app --reload --host 0.0.0.0 --port 8000
+On Windows, activate the environment with `.venv\Scripts\activate` instead. API documentation is available at `http://127.0.0.1:8000/docs` when the server is running.
 
-# 5. Test with client
-python terminal_client.py
+In another terminal, with the environment activated, run `python terminal_client.py`.
+
+This is a hackathon prototype; route estimates and external data availability should be checked before relying on its recommendations.
