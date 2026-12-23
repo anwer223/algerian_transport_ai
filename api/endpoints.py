@@ -43,7 +43,6 @@ async def get_ai_route(request: RouteRequest):
             user_id=request.user_id
         )
         
-        # Get current weather
         current_weather = recommender.get_current_weather()
         
         # Get recommendations with learning
