@@ -6,9 +6,7 @@ from typing import List, Dict, Tuple, Any, Optional
 import webbrowser
 import requests
 
-# ============================================================================
 # COMPLETE ALGIERS TRANSPORT DATA
-# ============================================================================
 
 class AlgiersData:
     
@@ -151,9 +149,7 @@ class AlgiersData:
             }
         }
 
-# ============================================================================
 # WEATHER SERVICE
-# ============================================================================
 
 class WeatherService:
     """Weather service for Algiers"""
@@ -240,9 +236,7 @@ class WeatherService:
         
         return max(0.5, min(1.5, impact))
 
-# ============================================================================
 # SHORTEST PATH ALGORITHM
-# ============================================================================
 
 class TransportGraph:
     """Graph for finding shortest paths"""
@@ -265,12 +259,10 @@ class TransportGraph:
                 if area_name == other_name:
                     continue
                 
-                # Get distance
                 distance = self._get_distance(area_name, other_name)
                 if distance == 0:
                     continue
                 
-                # Find common transport
                 area_modes = set(area.get("transport", []))
                 other_modes = set(other_area.get("transport", []))
                 common_modes = area_modes.intersection(other_modes)
@@ -354,7 +346,6 @@ class TransportGraph:
         """Find multiple paths"""
         paths = []
         
-        # Get shortest path
         path, time, modes = self.dijkstra(start, end)
         if path:
             paths.append({
@@ -365,9 +356,7 @@ class TransportGraph:
         
         return paths
 
-# ============================================================================
 # SMART RECOMMENDATION ENGINE
-# ============================================================================
 
 class SmartRecommendationEngine:
     """Smart engine that automatically finds best for each criteria"""
@@ -484,7 +473,6 @@ class SmartRecommendationEngine:
         if not path or len(path) < 2:
             return None
         
-        # Calculate metrics
         metrics = self._calculate_metrics(path, modes, base_time, weather)
         
         # Calculate score based on criteria
@@ -506,17 +494,14 @@ class SmartRecommendationEngine:
         total_emissions = 0
         avg_comfort = 0
         
-        # Calculate for each segment
         for i in range(len(path) - 1):
             start = path[i]
             end = path[i + 1]
             mode = modes[i] if i < len(modes) else "walk"
             
-            # Get distance
             distance = self._get_distance(start, end)
             total_distance += distance
             
-            # Get mode data
             mode_data = self.data["transport_modes"].get(mode, {})
             
             # Cost
@@ -609,12 +594,10 @@ class SmartRecommendationEngine:
         if not start_coords or not end_coords:
             return ""
         
-        # Create URL
         url = f"https://www.google.com/maps/dir/"
         url += f"{start_coords['lat']},{start_coords['lng']}/"
         url += f"{end_coords['lat']},{end_coords['lng']}/"
         
-        # Add travel mode
         if mode == "walking":
             url += "data=!4m2!4m1!3e2"
         elif mode == "bicycling":
@@ -626,9 +609,7 @@ class SmartRecommendationEngine:
         
         return url
 
-# ============================================================================
 # IMPROVED TERMINAL INTERFACE
-# ============================================================================
 
 class SmartTerminalInterface:
     """Smart terminal that shows best options automatically"""
@@ -975,9 +956,7 @@ class SmartTerminalInterface:
                 print("  Please try again...")
                 continue
 
-# ============================================================================
 # MAIN EXECUTION
-# ============================================================================
 
 if __name__ == "__main__":
     print("🚀 Starting Algiers Smart Transport AI...")
