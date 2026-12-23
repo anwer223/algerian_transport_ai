@@ -9,7 +9,6 @@ sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from api.endpoints import router
 
-# Create FastAPI app
 app = FastAPI(
     title="🇩🇿 Algiers Transport AI",
     description="AI-powered multimodal transport recommendation system for Algiers",
@@ -25,7 +24,6 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-# Include router
 app.include_router(router, prefix="/api")
 
 @app.get("/")
